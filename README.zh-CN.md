@@ -14,7 +14,7 @@
 
 [English](./README.md)
 
-> **Fork 版本说明（2026-12-15）**：`main` 已同步上游开发快照 [`295a2de`](https://github.com/mattpocock/skills/commit/295a2de07ad67c3a37665d2784377a030dcffac4)，包含 v1.3.2 之后的修复，但不是正式 v1.4.0。官方原始稳定版见 [`1.3.2` 分支](https://github.com/wenlong66/mattpocock-skills/tree/1.3.2)，更新前含中文说明的完整快照见 [`backup/pre-sync-2026-12-15`](https://github.com/wenlong66/mattpocock-skills/tree/backup/pre-sync-2026-12-15)。下方插件命令为上游官方安装方式，不保证锁定本 Fork 的版本。
+> **Fork 版本说明（2026-12-15）**：`main` 已同步上游开发快照 [`295a2de`](https://github.com/mattpocock/skills/commit/295a2de07ad67c3a37665d2784377a030dcffac4)，包含 v1.3.2 之后的修复，但不是正式 v1.4.0。保留本 Fork 中文说明的 1.3.2 基线见 [`1.3.2` 分支](https://github.com/wenlong66/mattpocock-skills/tree/1.3.2)，更新前含中文说明的完整快照见 [`backup/pre-sync-2026-12-15`](https://github.com/wenlong66/mattpocock-skills/tree/backup/pre-sync-2026-12-15)。下方插件命令为上游官方安装方式，不保证锁定本 Fork 的版本。
 
 这些是我每天用于真实工程工作的 Agent Skills，不是 vibe coding。
 
@@ -108,7 +108,7 @@ npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, w
 npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/295a2de07ad67c3a37665d2784377a030dcffac4/skills/engineering/domain-modeling --copy
 ```
 
-如需直接获取本 Fork 的稳定版文件：
+如需直接获取本 Fork 保留中文说明的 1.3.2 版本：
 
 ```bash
 git clone --branch 1.3.2 --single-branch https://github.com/wenlong66/mattpocock-skills.git
