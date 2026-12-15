@@ -14,6 +14,8 @@
 
 [English](./README.md)
 
+> **Fork 版本说明（2026-12-15）**：`main` 已同步上游开发快照 [`295a2de`](https://github.com/mattpocock/skills/commit/295a2de07ad67c3a37665d2784377a030dcffac4)，包含 v1.3.2 之后的修复，但不是正式 v1.4.0。官方原始稳定版见 [`1.3.2` 分支](https://github.com/wenlong66/mattpocock-skills/tree/1.3.2)，更新前含中文说明的完整快照见 [`backup/pre-sync-2026-12-15`](https://github.com/wenlong66/mattpocock-skills/tree/backup/pre-sync-2026-12-15)。下方插件命令为上游官方安装方式，不保证锁定本 Fork 的版本。
+
 这些是我每天用于真实工程工作的 Agent Skills，不是 vibe coding。
 
 开发真实应用很难。GSD、BMAD、Spec-Kit 这类方法试图通过接管流程来帮你，但在接管的同时，它们也拿走了你的控制权，并让流程里的 bug 很难被解决。
@@ -97,6 +99,20 @@ npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, w
 `-a <agent>` 用于指定目标 agent；省略 `-a` 则由安装器提示选择。安装器询问要安装哪些 skills 时，请包含 `setup-matt-pocock-skills`。更新时运行 `npx skills@latest update`，并重新运行 `add` 来安装新增的 skills。
 
 </details>
+
+### 固定 Fork 版本（可选）
+
+使用官方安装器安装单个固定提交的技能，例如（固定到本次同步的上游快照）：
+
+```bash
+npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/295a2de07ad67c3a37665d2784377a030dcffac4/skills/engineering/domain-modeling --copy
+```
+
+如需直接获取本 Fork 的稳定版文件：
+
+```bash
+git clone --branch 1.3.2 --single-branch https://github.com/wenlong66/mattpocock-skills.git
+```
 
 ### 2. 运行 `/setup-matt-pocock-skills`
 
@@ -182,7 +198,7 @@ AI 时代也是一样。你和 agent 之间存在沟通鸿沟。修复方式是�
 
 对自动化测试来说，红-绿-重构循环非常关键。也就是让 agent 先写失败测试，再修复测试。这能给 agent 持续、明确的反馈，并显著提高代码质量。
 
-我构建了一个可以放进任何项目中的 **[`/tdd`](./skills/engineering/tdd/SKILL.md) skill**。它鼓励红-绿-重构，并提供大量关于好测试和坏测试的指导。
+我构建了一个可以放进任何项目中的 **[`/tdd`](./skills/engineering/tdd/SKILL.md) skill**。它采用红 → 绿的逐切片循环，重构放在代码审查阶段，并检查测试是否耦合实现、断言是否自证，以及 Mock 是否偏离真实依赖。
 
 调试方面，我也构建了 **[`/diagnosing-bugs`](./skills/engineering/diagnosing-bugs/SKILL.md)**，把最佳调试实践组织成一个纪律化循环，每个阶段满足条件后才进入下一阶段。
 
@@ -227,8 +243,8 @@ AI 时代也是一样。你和 agent 之间存在沟通鸿沟。修复方式是�
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**：为这些 engineering skills 配置当前 repo（issue tracker、triage labels、domain docs 布局）。使用其他 engineering skills 前，每个 repo 运行一次。
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**：将当前对话转成 spec 并发布到 issue tracker。不做访谈，只综合已经讨论过的内容。
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**：将任何 plan、spec 或 conversation 拆成一组 tracer-bullet tickets，每个 ticket 都声明其 blocking edges；这些依赖关系会写成本地文件中的文本，或真实 tracker 中的原生 blocking links。
-- **[implement](./skills/engineering/implement/SKILL.md)**：构建 spec 或 tickets 描述的工作，在预先同意的 seams 上驱动 `/tdd`，并在提交前用 `/code-review` 收尾。
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**：在一个集成分支上实现完整 spec。将 tickets 作为任务图处理，让实现子代理并发推进当前所有依赖已满足的任务，最后用 `/code-review` 收尾。
+- **[implement](./skills/engineering/implement/SKILL.md)**：构建 spec 或 tickets 描述的工作，在预先同意的 seams 上驱动 `/tdd`，先读取工单及其规格文档；实现完成后提交，再用 `/code-review` 审查本次会话产生的全部提交，并追加修复提交。
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**：在一个集成分支上实现完整 spec。将 tickets 作为任务图处理，让独立的实现子代理并发推进所有依赖已满足的任务；父代理将实际实现和调试委派出去，最后完成 `/code-review` 并更新 PR 审查报告。
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**：为一个大到单个 agent session 放不下的工作块做规划，在 issue tracker 上生成共享的决策 tickets 地图；逐个解决它们，直到通往目标的路线清晰。
 - **[retro](./skills/engineering/retro/SKILL.md)**：复盘一次开发过程，找出让 agent 反复出错或工作费劲的原因，按严重程度为项目指引、自动检查、编码规范和工具提出改进建议。
 
@@ -237,10 +253,10 @@ AI 时代也是一样。你和 agent 之间存在沟通鸿沟。修复方式是�
 - **[prototype](./skills/engineering/prototype/SKILL.md)**：构建一次性原型来回答设计问题：状态/逻辑问题用单个可分享的 HTML 文件，UI 探索则提供多个可在一个 route 中切换的明显不同方案。
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**：面向困难 bug 和性能回退的纪律化诊断循环：建立能因当前 bug 而失败的反馈循环 → 最小化 → 假设 → 加 instrumentation → 修复 → 回归测试。
 - **[research](./skills/engineering/research/SKILL.md)**：针对高可信一手来源调查问题，并把结果保存为 repo 中一份带引用的 Markdown 文件；以后台 agent 运行。
-- **[tdd](./skills/engineering/tdd/SKILL.md)**：使用红-绿-重构循环进行测试驱动开发。按垂直切片构建功能或修复 bug。
+- **[tdd](./skills/engineering/tdd/SKILL.md)**：使用红 → 绿循环进行测试驱动开发，按垂直切片构建功能或修复 bug；检查 Mock Drift，重构放在代码审查阶段。
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**：主动建立和打磨项目的领域模型：根据 glossary 挑战术语，用边界场景进行压力测试，并内联更新 `GLOSSARY.md` 与 ADR。
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**：用于设计深模块的共享纪律和词汇：通过小接口暴露大量行为，放在干净 seam 上，并可通过该接口测试。
-- **[code-review](./skills/engineering/code-review/SKILL.md)**：对固定基准之后的 diff 做双轴 review：**Standards**（是否遵循 repo 代码标准和 Fowler smell baseline）与 **Spec**（是否忠实实现原始 issue/spec）；两轴作为并行 sub-agents 运行，互不污染。
+- **[code-review](./skills/engineering/code-review/SKILL.md)**：对固定基准之后的 diff（含暂存、未暂存和新增文件）做双轴 review：**Standards**（是否遵循 repo 代码标准和 Fowler smell baseline）与 **Spec**（是否忠实实现原始 issue/spec）；两轴作为并行 sub-agents 运行，互不污染；报告不再受 400 词限制。
 - **[pr](./skills/engineering/pr/SKILL.md)**：规范 pull request 正文的结构：用最精简的可视化说明变更，提供证明其有效的前后对比证据，并评估合并风险，包括变更是难以撤回的单向门还是可回退的双向门，以及影响范围。
 - **[wizard](./skills/engineering/wizard/SKILL.md)**：生成交互式 bash 向导，引导用户完成只有他们才能执行的步骤，例如配置基础设施、设置凭据或 CI secrets、操作陌生的第三方 dashboard，以及执行一次性迁移或切换。
 
@@ -251,15 +267,25 @@ AI 时代也是一样。你和 agent 之间存在沟通鸿沟。修复方式是�
 **用户调用型**
 
 - **[grill-me](./skills/productivity/grill-me/SKILL.md)**：对一个 plan 或 design 进行持续追问，直到决策树的每个分支都被解决。
-- **[handoff](./skills/productivity/handoff/SKILL.md)**：将当前对话压缩成 handoff 文档，让另一个 agent 可以继续工作。
+- **[handoff](./skills/productivity/handoff/SKILL.md)**：将当前对话压缩成带时间戳的 handoff 文档，接手 Agent 必须重新核实分支、PR 与工单状态。
 - **[teach](./skills/productivity/teach/SKILL.md)**：在多次 session 中教用户一个新 skill 或概念，并把当前目录作为有状态的教学工作区。
 - **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)**：将无法独自回答的决策整理成 Markdown 问卷，供真正能回答的人异步填写或在会议中共同完成。它会追问问卷发给谁、需要对方提供什么，而不是追问决策本身。
 - **[wait-what](./skills/productivity/wait-what/SKILL.md)**：当一条消息没有被理解时立即使用，让 agent 补上你缺失的上下文，用 `GLOSSARY.md` 的词汇和直白语言重新表达。
 
 **模型调用型**
 
-- **[grilling](./skills/productivity/grilling/SKILL.md)**：围绕 plan、decision 或 idea 持续访谈用户，直到决策树的每个分支都被解决。它是 `grill-me`、`grill-with-docs`、`triage`、`wayfinder` 和 `improve-codebase-architecture` 背后的可复用循环。
+- **[grilling](./skills/productivity/grilling/SKILL.md)**：围绕 plan、decision 或 idea 持续访谈用户，直到决策树的每个分支都被解决。等待子代理调查完成再提问，结束前核实所有事实。它是 `grill-me`、`grill-with-docs`、`triage`、`wayfinder` 和 `improve-codebase-architecture` 背后的可复用循环。
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**：编写面向 agent 的文档，包括 skills、AGENTS.md、CLAUDE.md，以及 agent 通过指针访问的其他文档。
+
+### In progress（实验性技能）
+
+这些技能仍在 `skills/in-progress`，不属于正式插件中的稳定技能集合。
+
+- **[perfect-docs](./skills/in-progress/perfect-docs/SKILL.md)**：设计软件文档体系，包括快速入门、学习教程、使用指南、API 参考及自动化文档检查。
+- **[software-factory](./skills/in-progress/software-factory/SKILL.md)**：设计 AI 软件开发自动化体系，覆盖任务、运行、触发器、执行器、Git 托管、工单与可观测性平台。
+- **[chief-of-staff](./skills/in-progress/chief-of-staff/SKILL.md)**：将实际工作委派给独立子代理，维护带日期和代码提交引用的共享知识库。
+
+上游已删除 `setup-pre-commit`，避免误提交无关改动；如需配置，可单独让 Agent 设置 Husky 和 lint-staged。
 
 ## 规划和执行：该用哪个技能？
 
