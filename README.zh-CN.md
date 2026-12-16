@@ -108,6 +108,8 @@ npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, w
 npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/295a2de07ad67c3a37665d2784377a030dcffac4/skills/engineering/domain-modeling --copy
 ```
 
+`skills-lock.json` 会记录该技能的来源提交。
+
 如需直接获取本 Fork 保留中文说明的 1.3.2 版本：
 
 ```bash
@@ -218,7 +220,7 @@ AI 时代也是一样。你和 agent 之间存在沟通鸿沟。修复方式是�
 
 这内置在这些 skills 的每一层中：
 
-- [`/to-spec`](./skills/engineering/to-spec/SKILL.md) 会在创建 spec 之前询问你将触碰哪些模块
+- [`/to-spec`](./skills/engineering/to-spec/SKILL.md) 根据已有讨论整理规格，并在发布前与你确认测试边界
 
 关键是，[`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md) 会调查代码库中可以加深模块设计的机会，并把候选项交给你。我建议每隔几天就在代码库上运行一次。它做的是调查，而不是自动拯救代码库：面对真正老旧的代码库，它会找出值得改进的候选项，但不会替你理清所有混乱。
 
